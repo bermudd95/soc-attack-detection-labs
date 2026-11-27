@@ -1,46 +1,83 @@
+#!/usr/bin/env python3
 """
-Purpose:
-This script demonstrates a controlled brute-force technique used during
-malware analysis and incident response investigations.
+Authorized, offline password-list check for encrypted ZIP archives.
 
-Context:
-Developed as part of the AIG "Shields Up" threat analysis project to
-illustrate how analysts may recover encrypted artifacts during forensic
-analysis.
+This script tests candidate passwords against an encrypted archive member.
+It does not extract files or execute archive contents. Use only with archives
+you own or are explicitly authorized to examine.
 
-Authorized Use Only:
-This script is intended strictly for educational and defensive security
-purposes on systems and files you own or have explicit permission to analyze.
+Limitations: Python's standard zipfile module supports traditional ZipCrypto
+but not WinZip AES-encrypted ZIP archives.
 """
 
+from __future__ import annotations
+
+import argparse
+import sys
 import zipfile
+from pathlib import Path
 
-# Path to the encrypted zip file and password dictionary
-zip_file_path = '/mnt/data/enc.zip'
-password_file_path = '/mnt/data/rockyou.txt'
 
-def brute_force_zip(zip_file_path, password_file_path):
-   try:
-       # Open the zip file in read mode
-       zip_file = zipfile.ZipFile(zip_file_path)
-       
-       # Open the password file and try each password
-       with open(password_file_path, 'r', encoding='latin-1') as password_file:
-           for password in password_file:
-               password = password.strip()  # Remove any leading/trailing spaces/newlines
-               try:
-                   # Try to extract the zip file using the current password
-                   zip_file.extractall(pwd=password.encode('utf-8'))
-                   print(f'Success! The password is: {password}')
-                   return True
-               except (RuntimeError, zipfile.BadZipFile):
-                   # RuntimeError is raised for incorrect passwords
-                   print(f'Trying password: {password}... Failed.')
-       print('Brute force failed. No valid password found.')
-       return False
-   except zipfile.BadZipFile:
-       print("The file is not a zip file or it is corrupted.")
-       return False
+def check_password(archive: zipfile.ZipFile, password: bytes) -> bool:
+    """Return True if password decrypts at least one encrypted file member."""
+    encrypted_members = [
+        info for info in archive.infolist()
+        if not info.is_dir() and info.flag_bits & 0x1
+    ]
+    if not encrypted_members:
+        raise ValueError("The archive contains no encrypted file members.")
 
-# Run the brute force attack
-brute_force_zip(zip_file_path, password_file_path)
+    # Read a member to force password validation; do not write it to disk.
+    with archive.open(encrypted_members[0], mode="r", pwd=password) as member:
+        while member.read(1024 * 1024):
+            pass
+    return True
+
+
+def recover_password(archive_path: Path, wordlist_path: Path) -> int:
+    """Return process status: 0 found, 1 not found, 2 input/archive error."""
+    try:
+        with zipfile.ZipFile(archive_path, mode="r") as archive:
+            with wordlist_path.open("r", encoding="latin-1") as wordlist:
+                for line_number, line in enumerate(wordlist, start=1):
+                    candidate = line.rstrip("\r\n")
+                    if not candidate:
+                        continue
+                    try:
+                        check_password(archive, candidate.encode("utf-8"))
+                    except RuntimeError:
+                        # Common zipfile response to an incorrect password.
+                        continue
+                    except NotImplementedError as exc:
+                        print(f"Unsupported ZIP feature/encryption: {exc}", file=sys.stderr)
+                        return 2
+                    except zipfile.BadZipFile as exc:
+                        print(f"Archive/member integrity error: {exc}", file=sys.stderr)
+                        return 2
+                    print(f"Password match found at wordlist line {line_number}.")
+                    print("For security, the candidate password is not displayed.")
+                    return 0
+        print("No matching password found in the supplied wordlist.")
+        return 1
+    except (OSError, zipfile.BadZipFile, ValueError) as exc:
+        print(f"Unable to process input: {exc}", file=sys.stderr)
+        return 2
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Check an authorized encrypted ZIP archive against a wordlist."
+    )
+    parser.add_argument("--archive", required=True, type=Path, help="Path to encrypted ZIP archive")
+    parser.add_argument("--wordlist", required=True, type=Path, help="Path to candidate-password text file")
+    args = parser.parse_args()
+
+    if not args.archive.is_file():
+        parser.error(f"Archive file does not exist: {args.archive}")
+    if not args.wordlist.is_file():
+        parser.error(f"Wordlist file does not exist: {args.wordlist}")
+    return recover_password(args.archive, args.wordlist)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
