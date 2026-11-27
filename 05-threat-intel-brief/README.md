@@ -1,55 +1,60 @@
-# Threat Intelligence Brief – Credential Harvesting Campaign
+# Threat Intelligence Analysis
 
 ## Overview
-This project focuses on the creation of an internal threat intelligence brief intended for SOC analysts and security leadership.
 
-The objective is to demonstrate how external threat intelligence can be analyzed, synthesized, and communicated in a way that supports detection, response, and risk awareness efforts within an organization.
+This folder contains two portfolio exercises demonstrating how threat information can be assessed, mapped to MITRE ATT&CK, and translated into defensive recommendations.
 
----
+| Analysis | Focus | Type of work |
+|---|---|---|
+| [Credential-harvesting campaign](reports/credential-harvesting-campaign/threat-intelligence-brief.md) | Phishing link and credential capture | Scenario-based analysis; no live campaign or victim telemetry is represented |
+| [Log4Shell (CVE-2021-44228)](reports/log4shell-cve-2021-44228/threat-intelligence-brief.md) | Apache Log4j remote code execution vulnerability | Public-source vulnerability and threat analysis |
 
-## Project Scope
-This threat intelligence brief examines phishing-based credential harvesting activity commonly observed in enterprise environments. The analysis focuses on attacker tactics, potential impact, and defensive considerations rather than exploitation of a single vulnerability.
+## Methodology
 
----
+The analyses use a consistent workflow:
 
-## Deliverables
-- An operational threat intelligence brief written for internal security teams
-- MITRE ATT&CK technique mapping to contextualize adversary behavior
-- Analyst-focused defensive recommendations
-
----
-
-## Key Focus Areas
-- Phishing and social engineering techniques
-- Credential harvesting and misuse
-- Risk to enterprise authentication systems
-- Detection and response considerations for SOC teams
-
----
-
-## Intended Audience
-- SOC Analysts
-- Incident Responders
-- Security Leadership
-- Threat Intelligence Teams
-
----
-
-## Files Included
-- `threat-intel-brief.md` — Primary intelligence brief summarizing the threat, impact, and defensive guidance
-- `mitre-mapping.md` — Mapping of observed behaviors to relevant MITRE ATT&CK techniques
-
----
+1. Define the threat or vulnerability and the scope of the assessment.
+2. Separate source-confirmed facts from scenario assumptions and analytical judgments.
+3. Map relevant behavior to MITRE ATT&CK only when the technique is supported by the described activity.
+4. Identify practical detection opportunities and defensive actions.
+5. Record primary references so readers can validate important claims.
 
 ## Skills Demonstrated
-- Threat intelligence analysis
-- Intelligence-to-action translation
-- MITRE ATT&CK framework application
-- Security communication and reporting
+
+- Threat intelligence research and synthesis
+- Vulnerability analysis and risk communication
+- MITRE ATT&CK mapping
+- Detection-opportunity development
+- Defensive recommendations and technical writing
+- Source evaluation and confidence assessment
+
+## Scope and Limitations
+
+The credential-harvesting exercise is a conceptual scenario. The supplied archive did not contain a sample email, captured network traffic, credential-submission evidence, victim telemetry, or a separate original campaign brief. Accordingly, this repository does not claim that a real campaign was observed or that credentials were actually collected.
+
+The Log4Shell report is based on public vendor and government advisories. It is not an assessment of a specific organization's exposure and does not claim that any system was scanned, exploited, or remediated as part of this project.
+
+## Repository Structure
+
+```text
+05-threat-intelligence-analysis/
+├── README.md
+├── reports/
+│   ├── credential-harvesting-campaign/
+│   │   ├── threat-intelligence-brief.md
+│   │   └── mitre-attack-mapping.md
+│   └── log4shell-cve-2021-44228/
+│       ├── threat-intelligence-brief.md
+│       ├── exploitation-analysis.md
+│       └── detection-opportunities.md
+└── references/
+    └── sources.md
+```
+
+## References
+
+See [sources.md](references/sources.md) for the primary references used in these analyses.
 
 ---
 
-## Disclaimer
-This threat intelligence brief is a simulated exercise created for educational and portfolio demonstration purposes. It does not represent live threat reporting.
-
-*Back to the [Main Repository](https://github.com/bermudd95/cti-threat-intelligence-brief)*
+*Educational portfolio material. Not operational threat intelligence, incident findings, or legal/compliance advice.*
