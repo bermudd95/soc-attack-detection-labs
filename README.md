@@ -60,28 +60,6 @@ Investigates a phishing scenario by examining suspicious email characteristics, 
 - Security alert triage
 - Evidence collection and documentation
 
-### 03 — Phishing Playbook & Response
-
-Develops a structured phishing incident response playbook covering the major stages of incident handling. Establishes recommended procedures for investigation, containment, eradication, recovery, communication, and post-incident improvement.
-
-**Skills Demonstrated:**
-- Incident response planning
-- Playbook development
-- Phishing containment and remediation
-- Incident documentation
-- Cross-functional response coordination concepts
-
-### 04 — EDR & Sysmon Detection
-
-Uses Windows Sysmon telemetry and endpoint investigation techniques to examine suspicious host activity, including PowerShell execution. Focuses on process activity, available event data, investigation timelines, and incident reporting.
-
-**Skills Demonstrated:**
-- Windows endpoint telemetry analysis
-- Sysmon event investigation
-- PowerShell activity analysis
-- Process and event correlation
-- Incident reconstruction
-
 ### 05 — Threat Intelligence Brief
 
 Develops a structured threat intelligence brief examining an advanced persistent threat (APT) adversary or campaign. Synthesizes available intelligence into an assessment of adversary behavior, associated techniques, potential organizational impact, and defensive priorities.
