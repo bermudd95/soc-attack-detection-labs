@@ -1,191 +1,113 @@
-# Multi-Stage Attack Detection & Incident Response Lab
+# Multi-Stage Attack Detection & Incident Investigation Lab
 
 ## Overview
 
-This project simulates a real-world Security Operations Center (SOC) investigation using the Elastic Stack to detect, analyze, and respond to a multi-stage cyber attack. The objective was to gain hands-on experience with security monitoring, threat detection, incident response, and attack analysis in a controlled lab environment.
+This project documents a controlled Windows-based attack simulation and SIEM investigation using Elastic Security. The lab focuses on collecting endpoint telemetry, identifying suspicious authentication and process activity, and reviewing related events in Kibana.
 
-The lab leverages attacker and victim virtual machines to generate realistic security telemetry that is collected and analyzed through Elastic Security and Kibana.
+The documentation distinguishes between:
+- **Observed evidence:** activity visible in the supplied screenshots and query examples.
+- **Scenario-reported activity:** actions described in the lab notes but not independently demonstrated by the supplied screenshots.
+- **Detection logic:** example KQL/EQL queries that require validation against the fields and event data available in the deployed Elastic environment.
 
----
+This distinction is important: a detection query or a dashboard panel is not, by itself, proof that a particular attack stage occurred.
 
-## Project Objectives
+## Lab Architecture
 
-* Simulate attacker behavior in a controlled environment
-* Generate security telemetry for analysis
-* Detect malicious activity using Elastic Security
-* Perform alert triage and incident investigation
-* Reconstruct attacker timelines
-* Map activity to the MITRE ATT&CK Framework
-* Develop SOC investigation and documentation skills
+The lab uses three Windows Server virtual machines:
 
----
+| Virtual machine | Role | Purpose |
+|---|---|---|
+| Attacker Windows VM | Attacker | Generates the simulated attack activity |
+| Victim Windows VM | Target endpoint | Receives the simulated activity and generates endpoint/security telemetry |
+| Security Windows VM | SIEM / monitoring host | Hosts the Elastic dashboard and supports investigation in Kibana |
 
-## Lab Environment
+Elastic Agent is used to collect endpoint telemetry from the monitored Windows environment. The supplied Fleet screenshot shows one agent in a **Healthy** state. Confirm the enrolled host and agent policy in the live environment before describing the exact endpoint coverage.
 
-### Infrastructure
+See [`lab-environment/architecture.md`](lab-environment/architecture.md).
 
-| System        | Role                          |
-| ------------- | ----------------------------- |
-| Kali Linux    | Attacker                      |
-| Ubuntu Linux  | Victim                        |
-| Elastic Stack | SIEM Platform                 |
-| Kibana        | Visualization & Investigation |
-| Elastic Agent | Log Collection                |
+## Objectives
 
-### Data Sources
+- Generate controlled Windows authentication and process activity.
+- Collect endpoint and security events with Elastic Agent.
+- Use Elastic Security and Kibana to search and review telemetry.
+- Develop KQL queries for individual suspicious behaviors.
+- Explore event correlation using KQL and EQL.
+- Document investigation findings, evidence limitations, and defensive recommendations.
 
-* Linux Authentication Logs
-* Syslog Events
-* Process Activity
-* Network Connections
-* Security Events
-* Elastic Security Alerts
+## Scenario Summary
 
----
+The lab materials describe the following activity:
 
-## Attack Scenario
+1. PowerShell command execution.
+2. An encoded PowerShell command attempt.
+3. Scheduled-task creation as a persistence simulation.
+4. Repeated failed authentication attempts.
+5. A PowerShell-initiated HTTP request.
 
-### Stage 1: Reconnaissance
+The scenario notes also describe successful access after repeated authentication failures. The screenshots currently included provide visible evidence of repeated failed `runas` attempts and Windows authentication-failure events in Elastic. They do **not** show the successful authentication event, successful scheduled-task creation, or the result of the HTTP request. The encoded PowerShell screenshot shows a command-not-found error; it should not be represented as successful encoded-payload execution.
 
-The attacker identifies accessible services and potential attack vectors.
+## Detection Content
 
-### Stage 2: Initial Access
+| Detection / investigation area | Primary telemetry | Documentation |
+|---|---|---|
+| Failed authentication | Windows Security Event ID 4625 | [`detection-rules/failed-logins.md`](detection-rules/failed-logins.md) |
+| Encoded PowerShell indicators | Process command-line telemetry | [`detection-rules/encoded-powershell.md`](detection-rules/encoded-powershell.md) |
+| Scheduled-task activity | Process telemetry for `schtasks.exe` | [`detection-rules/scheduled-task.md`](detection-rules/scheduled-task.md) |
+| PowerShell network activity | Sysmon network connection telemetry, where configured | [`detection-rules/network-activity.md`](detection-rules/network-activity.md) |
+| Cross-event review | KQL and EQL | [`correlation/`](correlation/) |
+| Analyst dashboard | Kibana panels | [`dashboard/attack-chain-dashboard.md`](dashboard/attack-chain-dashboard.md) |
 
-A brute-force attack is conducted against exposed services to gain access to the target system.
+## Investigation Workflow
 
-### Stage 3: Credential Access
+1. Confirm the host, time range, and relevant data view.
+2. Review authentication and endpoint events.
+3. Validate whether each query returns the expected event type and fields.
+4. Correlate activity by host and timestamp; do not infer a sequence from unrelated events.
+5. Separate confirmed observations from hypotheses.
+6. Document scope, impact, and evidence gaps.
+7. Recommend containment or hardening actions appropriate to the confirmed findings.
 
-Authentication activity is analyzed to identify successful account compromise following repeated failed login attempts.
+## Evidence Inventory
 
-### Stage 4: Execution
+The [`screenshots/`](screenshots/) directory contains the original screenshots supplied with this project. A guide to what each image supports—and what it does not establish—is in [`evidence/README.md`](evidence/README.md).
 
-Commands are executed on the compromised system to simulate post-exploitation activity.
+## MITRE ATT&CK References
 
-### Stage 5: Detection & Investigation
+The techniques below are relevant to the behaviors the lab attempts to simulate. A mapping describes the behavior being tested; it does not establish that the technique was successfully executed.
 
-Security telemetry is reviewed within Elastic Security to identify:
+| Behavior | ATT&CK technique |
+|---|---|
+| PowerShell execution | [T1059.001 – PowerShell](https://attack.mitre.org/techniques/T1059/001/) |
+| Scheduled task creation | [T1053.005 – Scheduled Task](https://attack.mitre.org/techniques/T1053/005/) |
+| Brute-force behavior | [T1110 – Brute Force](https://attack.mitre.org/techniques/T1110/) |
+| Web protocol use, if used for C2 | [T1071.001 – Web Protocols](https://attack.mitre.org/techniques/T1071/001/) |
 
-* Failed login spikes
-* Successful authentication after repeated failures
-* Suspicious process execution
-* Potential indicators of compromise (IOCs)
+Encoded PowerShell is treated here as an execution/obfuscation indicator, not as a separate ATT&CK technique. An outbound HTTP request alone is not sufficient to confirm command-and-control.
 
----
+## Skills Practiced
 
-## Detection Methodology
+- Windows endpoint telemetry review
+- Elastic Agent and Fleet visibility
+- Elastic Security / Kibana investigation
+- KQL query development
+- EQL sequence logic
+- Authentication-event analysis
+- Process and network-event review
+- MITRE ATT&CK mapping
+- Evidence-based incident documentation
 
-### Authentication Monitoring
+## Limitations and Next Steps
 
-The following behaviors were monitored:
-
-* Multiple failed login attempts
-* Password spraying indicators
-* Brute-force activity
-* Successful logins following repeated failures
-* Abnormal authentication behavior
-
-### Alert Investigation Workflow
-
-1. Review alert metadata
-2. Validate alert legitimacy
-3. Correlate related events
-4. Determine scope and impact
-5. Identify affected assets
-6. Document findings
-7. Escalate when appropriate
-
----
-
-## Example Investigation Process
-
-### Alert
-
-Multiple failed authentication attempts detected against a Linux host.
-
-### Investigation Steps
-
-* Review source IP addresses
-* Analyze authentication logs
-* Identify successful login attempts
-* Correlate user activity
-* Review executed commands
-* Determine attacker actions
-* Assess potential impact
-
-### Findings
-
-* Repeated failed login attempts observed
-* Successful authentication achieved after multiple failures
-* Evidence of unauthorized access
-* Incident escalated for containment and remediation
-
----
-
-## MITRE ATT&CK Mapping
-
-| Technique                         | ID        |
-| --------------------------------- | --------- |
-| Brute Force                       | T1110     |
-| Password Spraying                 | T1110.003 |
-| Command and Scripting Interpreter | T1059     |
-| Valid Accounts                    | T1078     |
-| Account Discovery                 | T1087     |
-
----
-
-## Skills Demonstrated
-
-### Security Operations
-
-* Alert Triage
-* Incident Investigation
-* Incident Response
-* Security Monitoring
-* Threat Detection
-* Log Correlation
-
-### Security Platforms
-
-* Elastic Security
-* Kibana
-* Elastic Agent
-
-### Operating Systems
-
-* Kali Linux
-* Ubuntu Linux
-
-### Frameworks & Methodologies
-
-* MITRE ATT&CK
-* Incident Response Lifecycle
-* Threat Hunting Methodologies
-
----
-
-## Key Takeaways
-
-This project provided hands-on experience investigating attack activity from initial access through post-exploitation. It reinforced the importance of log correlation, attack timeline reconstruction, and structured incident response procedures when handling security incidents.
-
----
-
-## Future Enhancements
-
-* Integrate Windows endpoints using Sysmon
-* Develop custom Elastic detection rules
-* Simulate phishing-based initial access
-* Implement automated alerting workflows
-* Expand MITRE ATT&CK coverage
-* Add threat hunting queries
-* Incorporate malware analysis scenarios
-
----
-
+- Verify that the screenshots and event records correspond to the three-VM architecture described above.
+- Capture the successful authentication event if the scenario achieved successful access.
+- Re-run the encoded PowerShell test with a known benign command and capture the process event; the current screenshot records an execution error.
+- Capture evidence of scheduled-task creation and the resulting task state.
+- Capture the PowerShell network event and destination details. Do not label it C2 unless the evidence supports command-and-control behavior.
+- Validate all field names and event mappings against the actual Elastic data view before treating the example queries as production-ready detections.
+- Add timestamps, host identifiers, and event details from the underlying records to the final investigation timeline.
 
 ## Author
 
-**Danny Bermudez**
+Danny Bermudez
 
-Cybersecurity Analyst | SOC Analyst Candidate
-
-*Back to the [Main Repository](https://github.com/bermudd95/elastic-siem-attack-lab)*
+[Back to the main repository](https://github.com/bermudd95/soc-attack-detection-labs)
