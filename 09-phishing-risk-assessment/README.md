@@ -1,14 +1,35 @@
-# 09 - Enterprise Phishing Simulation & Human Risk Assessment
+# 09 — Enterprise Phishing Simulation & Human Risk Assessment
 
-## 📌 Project Overview
-This project models a controlled, 500-user phishing simulation across a multi-department enterprise to identify human-centric vulnerabilities, map defensive reporting timelines, and architect a C-suite ready remediation plan. 
+## Project overview
 
-By analyzing multi-stage social engineering vectors (Open → Click → Submit → Report), this assessment provides an actionable blueprint to mitigate identity-harvesting gaps and strengthen corporate defense-in-depth.
+This portfolio project analyzes a simulated phishing-campaign dataset containing 500 user records across five departments: Finance, Sales, Operations, HR, and IT. It evaluates four recorded behaviors: email opens, link clicks, credential submissions, and phishing reports.
 
-## 📂 Project Structure
-*   [executive-report.md](https://github.com/bermudd95/phishing-risk-data-analytics/blob/main/executive-report.md): Formal C-level analysis detailing the strategic business risk, behavioral insights, and technical mitigation roadmap.
-*   [dataset-metrics.md](https://github.com/bermudd95/phishing-risk-data-analytics/blob/main/dataset-metrics.md): Comprehensive data engineering breakdown showing how the 500-user cohort behaved across business units.
-*   `Security Awareness Program Assessment & Phishing Simulation Analysis_ (2).xlsx`: The interactive master workbook housing the raw logs, mathematical matrices, and visual charts.
+The analysis uses an Excel dashboard and supporting Markdown reports to summarize organization-wide results, compare departments, identify where observed interactions were concentrated, and recommend proportionate security-awareness and identity-protection actions.
 
-*   ---
-*Back to [Main Repository](https://github.com/bermudd95/phishing-risk-data-analytics)*
+> **Scope:** The workbook contains a simulated dataset. Credential-submission events represent responses within the simulation; they are not evidence that real credentials were exposed, that accounts were compromised, or that an actual phishing incident occurred.
+
+## Project structure
+
+- [`executive-report.md`](executive-report.md) — executive findings, interpretation, limitations, and prioritized recommendations.
+- [`dataset-metrics.md`](dataset-metrics.md) — metric definitions, verified calculations, departmental comparison, and data-quality checks.
+- `phishing-simulation-human-risk-assessment.xlsx` — Excel workbook containing the dashboard, formulas, charts, and 500-row source dataset.
+
+## Key findings
+
+- 500 simulated users across five departments (100 per department).
+- 367 users opened the simulated email (73.4%).
+- 25 users clicked the link (5.0% of the cohort).
+- 25 users submitted credentials in the simulation (5.0% of the cohort).
+- 192 users reported the email (38.4% of the cohort).
+- All 25 recorded clicks and all 25 recorded credential submissions were in Finance. This is a concentration in the observed simulation outcomes, not proof that all organizational phishing risk resides in Finance.
+- IT had the highest department-level reporting rate (67.0%).
+
+## How to review
+
+1. Read the executive report for the business interpretation and recommended actions.
+2. Review the metric definitions and department-level calculations in `dataset-metrics.md`.
+3. Open the Excel workbook to inspect the raw records, formula-driven dashboard, and charts.
+
+## Analytical limitations
+
+The source dataset does not include event timestamps, message content, delivery metadata, user roles, repeat-campaign history, or details about the simulated credential form. It therefore cannot establish reporting speed, email-delivery rates, actual credential compromise, account takeover, control effectiveness, or causal explanations for department differences. The Q2 2026 label is retained from the original dashboard and is not independently verifiable from row-level timestamps because none are present.
