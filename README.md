@@ -1,105 +1,236 @@
 # SOC Attack Detection & Incident Response Labs
 
-## 📌 Overview
-This repository contains a structured set of hands-on cybersecurity labs focused on Security Operations Center (SOC) detection, analysis, and incident response workflows.
+## Overview
 
-Each project simulates realistic attack scenarios or analyst responsibilities commonly encountered in enterprise security environments. The work emphasizes not only technical execution, but also quantitative data analysis, SIEM engineering, documentation, communication, and decision-making aligned with real SOC and Blue Team operations.
+This repository contains a structured collection of hands-on cybersecurity labs focused on Security Operations Center (SOC) operations, threat detection, security analysis, and incident response.
 
----
+The projects simulate adversary techniques, investigate security events, analyze endpoint and authentication telemetry, develop detection logic, and document defensive response strategies. They demonstrate practical application of Blue Team methodologies across Windows and Linux environments, SIEM technologies, threat intelligence, and security analytics.
 
-## 🎯 Portfolio Objectives
-*   Demonstrate practical SOC analyst skills through hands-on, project-based labs.
-*   Simulate common adversary techniques and defender logging responses.
-*   Apply industry frameworks such as MITRE ATT&CK mapping and CISA advisories.
-*   Develop clear, executive-ready security and human risk documentation.
-*   Show progression from SIEM threat detection to active incident response and mitigation.
+Beyond technical execution, this portfolio emphasizes evidence-based investigation, analytical reasoning, detection development, incident documentation, and communicating security findings in a clear, actionable format.
+
+Each project is organized to demonstrate a specific security concept or analyst responsibility, with supporting documentation, technical findings, and relevant artifacts.
 
 ---
 
-## 📁 Project Structure
+## Portfolio Objectives
+
+- Demonstrate practical SOC analyst and Blue Team capabilities through hands-on security investigations and attack simulations.
+- Analyze adversary behavior and identify indicators of compromise across endpoint, authentication, and network-related telemetry.
+- Develop and evaluate detection logic using SIEM technologies and query languages.
+- Apply industry frameworks, including MITRE ATT&CK, to classify adversary techniques and guide defensive analysis.
+- Interpret vulnerability advisories and threat intelligence to develop actionable security recommendations.
+- Develop incident response documentation, investigation reports, and defensive playbooks.
+- Apply data analysis and visualization techniques to identify security trends and assess organizational risk.
+- Demonstrate the investigative process from initial detection and alert validation through analysis, documentation, and recommended remediation.
+
+---
+
+## Project Structure
 
 ### 00 — SOC Case Study
-A foundational case study providing context for the broader set of labs. Includes analytical scenarios, hypotheses, and analysis frameworks used across the subsequent technical projects.
+
+A foundational security operations case study that introduces investigative scenarios, analytical hypotheses, and structured approaches to security event analysis.
+
+**Skills Demonstrated:**
+- Security event analysis
+- Investigative methodology
+- Evidence-based reasoning
+- Incident documentation
+- Security findings and recommendations
 
 ### 01 — SSH Brute Force Detection
-Simulates a brute‑force attack against SSH and focuses on identifying evidence in Linux authentication logs, reconstructing the attack timeline, and documenting mitigation recommendations.
-*   **Skills Demonstrated:** Linux log analysis, adversary behavior simulation, mitigation strategies, analyst timeline documentation.
+
+Simulates an SSH brute-force attack against a Linux environment. Examines authentication logs to identify repeated failed login attempts, reconstruct attacker activity, and develop mitigation recommendations.
+
+**Skills Demonstrated:**
+- Linux authentication log analysis
+- SSH attack simulation
+- Brute-force detection
+- Attack timeline reconstruction
+- Account security and mitigation strategies
 
 ### 02 — Phishing Live Response Lab
-Analyzes a live phishing simulation to identify technical phishing indicators, document malicious email attack artifacts, and guide effective response actions.
-*   **Skills Demonstrated:** Phishing investigation, evidence collection, triage response tactics.
+
+Investigates a phishing scenario by examining suspicious email characteristics, identifying technical indicators, and documenting appropriate analyst response actions.
+
+**Skills Demonstrated:**
+- Phishing email investigation
+- Email artifact analysis
+- Indicator identification
+- Security alert triage
+- Evidence collection and documentation
 
 ### 03 — Phishing Playbook & Response
-Develops a structured phishing incident response playbook that outlines detection, containment, eradication, communication, and remediation steps.
-*   **Skills Demonstrated:** Incident Response (IR) playbook creation, IR planning and documentation, cross‑team coordination concepts.
+
+Develops a structured phishing incident response playbook covering the major stages of incident handling. Establishes recommended procedures for investigation, containment, eradication, recovery, communication, and post-incident improvement.
+
+**Skills Demonstrated:**
+- Incident response planning
+- Playbook development
+- Phishing containment and remediation
+- Incident documentation
+- Cross-functional response coordination concepts
 
 ### 04 — EDR & Sysmon Detection
-Leverages Windows Sysmon telemetry to detect and analyze suspicious host activity (e.g., PowerShell misuse), reconstruct process timelines, and produce incident reports following SOC escalation workflows.
-*   **Skills Demonstrated:** Host telemetry analysis, event correlation, incident reconstruction.
+
+Uses Windows Sysmon telemetry and endpoint investigation techniques to examine suspicious host activity, including PowerShell execution. Focuses on process activity, available event data, investigation timelines, and incident reporting.
+
+**Skills Demonstrated:**
+- Windows endpoint telemetry analysis
+- Sysmon event investigation
+- PowerShell activity analysis
+- Process and event correlation
+- Incident reconstruction
 
 ### 05 — Threat Intelligence Brief
-Produces a comprehensive threat intelligence brief focused on an advanced persistent threat (APT) adversary or campaign. Translates external threat data into actionable detection priorities and recommendations.
-*   **Skills Demonstrated:** Threat synthesis, risk communication, MITRE ATT&CK mapping.
+
+Develops a structured threat intelligence brief examining an advanced persistent threat (APT) adversary or campaign. Synthesizes available intelligence into an assessment of adversary behavior, associated techniques, potential organizational impact, and defensive priorities.
+
+**Skills Demonstrated:**
+- Threat intelligence research
+- Adversary profiling
+- MITRE ATT&CK mapping
+- Threat analysis and synthesis
+- Intelligence reporting and risk communication
 
 ### 06 — Threat Analysis (CISA)
-Assesses a publicly released vulnerability or security advisory (e.g., CISA) to determine technical risk, business impact, and patching/mitigation guidance. 
-*   **Skills Demonstrated:** Vulnerability analysis, advisory interpretation, defensive detection guidance.
+
+Evaluates a publicly available cybersecurity advisory or vulnerability disclosure, including relevant CISA publications. Examines technical details, potential organizational exposure, security implications, and recommended mitigation measures.
+
+**Skills Demonstrated:**
+- Vulnerability and threat analysis
+- CISA advisory interpretation
+- Technical risk assessment
+- Defensive mitigation recommendations
+- Security research and documentation
 
 ### 07 — Detection & Response Use Case
-Documents a composite SOC detection and response use case, correlating multiple signals (e.g., phishing activity with login anomalies), designing alert logic, and outlining triage response actions.
-*   **Skills Demonstrated:** Detection engineering concepts, alert logic formulation, triage workflows.
+
+Documents a scenario-based SOC detection and response investigation involving multiple security signals. Focuses on developing detection logic, correlating relevant activity, validating suspicious behavior, and establishing appropriate analyst triage and response procedures.
+
+**Skills Demonstrated:**
+- Detection engineering concepts
+- SIEM query development
+- Alert correlation
+- Security event investigation
+- Incident response workflows
+- MITRE ATT&CK alignment
 
 ### 08 — Multi-Stage Attack Detection
-Simulates an end-to-end multi-stage cyber attack (Reconnaissance → Initial Access → Credential Access → Execution) using a Kali Linux/Ubuntu deployment. Collects network and host security telemetry via Elastic Agent to perform alert triage, timeline reconstruction, and SIEM incident investigation in Kibana.
-*   **Skills Demonstrated:** SIEM deployment (Elastic Security), alert validation, timeline reconstruction, MITRE ATT&CK mapping (`T1110`, `T1078`), log correlation.
+
+Simulates a multi-stage attack scenario within a controlled environment consisting of three Windows Server virtual machines: an attacker system, a victim system, and a dedicated security system hosting the Elastic dashboard.
+
+The exercise examines authentication failures, credential attack activity, successful access, and subsequent PowerShell execution. Elastic telemetry is used to investigate observed activity, evaluate detection opportunities, and reconstruct relevant portions of the attack sequence.
+
+**Skills Demonstrated:**
+- Elastic Security and SIEM investigation
+- Windows authentication event analysis
+- Endpoint telemetry investigation
+- PowerShell execution analysis
+- KQL and EQL detection logic
+- Event correlation and timeline reconstruction
+- MITRE ATT&CK technique mapping
 
 ### 09 — Phishing Risk Assessment
-Architects and analyzes a 500-user phishing simulation database log using advanced spreadsheet data engineering. Evaluates multi-stage user exploitation cycles to isolate critical departmental vulnerabilities and delivers a strategic C-suite mitigation roadmap.
-*   **Skills Demonstrated:** Human risk modeling, data aggregation (`COUNTIFS`), behavioral metrics visualization, identity theft blast-radius mitigation.
+
+Analyzes a simulated 500-user phishing campaign dataset to evaluate user interaction patterns and identify potential departmental phishing-risk concentrations.
+
+Uses spreadsheet-based data analysis, formulas, aggregation, and dashboard visualizations to assess email opens, link clicks, simulated credential submissions, and phishing-reporting behavior. Translates the findings into executive-level observations and security-awareness recommendations.
+
+**Skills Demonstrated:**
+- Human-risk and phishing-risk assessment
+- Excel data analysis and aggregation
+- COUNTIFS-based metric development
+- Security dashboard development
+- Department-level risk comparisons
+- Executive reporting and security recommendations
 
 ---
 
-## 🛠️ Tools & Frameworks Used
-Across the labs you’ll see:
-*   **SIEM & Visualization:** Elastic Security, Kibana, Elastic Agent
-*   **Operating Systems:** Linux (Kali Linux, Ubuntu) & Windows Environment Architectures
-*   **Telemetry & Logs:** Sysmon, Windows Event Logging (`EVTX`), Linux Authentication Logs, Syslog, Network Connections
-*   **Analysis & Logic:** Python scripting, regular expressions, advanced data arrays
-*   **Frameworks:** MITRE ATT&CK mapping, threat intelligence sources (CISA advisories)
+## Tools & Technologies
+
+The projects incorporate a range of security tools, operating systems, and analytical technologies.
+
+| Category | Technologies |
+|---|---|
+| SIEM & Security Analytics | Elastic Security, Kibana, Elastic Agent |
+| Endpoint Telemetry | Windows Sysmon, Windows Event Logging |
+| Operating Systems | Windows Server, Windows environments, Kali Linux, Ubuntu |
+| Log Analysis | Windows Event Logs, Linux Authentication Logs, Syslog |
+| Detection Languages | KQL, EQL |
+| Data Analysis | Microsoft Excel, Google Sheets, Python |
+| Investigation | Process analysis, authentication analysis, event correlation |
+| Frameworks & Intelligence | MITRE ATT&CK, CISA advisories, threat intelligence sources |
+
+*Individual projects use different subsets of these technologies depending on their objectives and lab environments.*
 
 ---
 
-## 📄 Documentation Standards
-Each project includes:
-*   Defined objectives, scope, and threat modeling
-*   Environment setup, configurations, and data assumptions
-*   Step‑by‑step technical methodology and SIEM/log investigation
-*   Analysis, granular findings, and strategic outcomes
-*   Professional narration, executive summaries, and defense disclaimers
+## Documentation & Investigation Methodology
 
-This uniform structure mirrors standard documentation practices expected in professional enterprise and federal analyst roles.
+Projects follow a structured documentation approach intended to make technical work understandable, reproducible, and reviewable.
 
----
+Where applicable, project documentation includes:
 
-## 👥 Who This Is For
-*   **Hiring Managers & Technical Interviewers** looking for metric-driven project proof and SIEM proficiency.
-*   **SOC Analysts, Blue Team practitioners, & Incident Responders.**
-*   **Detection Engineers** looking at alert correlation logic and playbook design.
+- **Objectives & Scope:** Defines the purpose, investigative objectives, and boundaries of each exercise.
+- **Environment & Architecture:** Describes the lab infrastructure, systems, tools, and relevant configurations.
+- **Methodology:** Documents attack simulations, investigative procedures, and technical execution.
+- **Detection & Analysis:** Examines available telemetry, detection logic, event relationships, and investigative findings.
+- **Evidence & Validation:** Uses supporting artifacts, screenshots, logs, and query results to substantiate conclusions.
+- **Findings & Recommendations:** Identifies observed security activity, investigative limitations, and appropriate defensive improvements.
+- **Reporting:** Communicates technical findings through structured investigation reports, executive summaries, and response documentation.
 
----
-
-## ⚠️ Disclaimer
-All labs were conducted in sandbox, virtual, or controlled demonstration environments for educational and validation purposes only. No production systems or live corporate assets were impacted.
+The level of technical detail varies by project to reflect its specific objectives and available evidence.
 
 ---
 
-## 👤 Author
+## Frameworks & Security Concepts
+
+The portfolio incorporates security concepts and methodologies associated with:
+
+- **MITRE ATT&CK:** Adversary tactics and techniques used to categorize observed or simulated behavior.
+- **Security Operations:** Alert triage, event investigation, escalation, and incident documentation.
+- **Detection Engineering:** Detection logic development, query analysis, event correlation, and validation.
+- **Incident Response:** Investigation, containment considerations, remediation recommendations, and response planning.
+- **Threat Intelligence:** Adversary research, vulnerability analysis, and intelligence-driven defensive priorities.
+- **Security Risk Assessment:** Data-driven analysis, organizational risk identification, and security-awareness recommendations.
+
+---
+
+## Intended Audience
+
+This portfolio is intended for:
+
+- **SOC Analysts and Security Operations Teams** interested in practical alert investigation, log analysis, and incident response workflows.
+- **Security Engineers and Detection Engineers** interested in SIEM technologies, detection logic, endpoint telemetry, and security monitoring.
+- **Threat Intelligence and Cybersecurity Analysts** interested in adversary research, vulnerability analysis, and defensive intelligence.
+- **Hiring Managers and Technical Recruiters** evaluating hands-on cybersecurity projects, analytical capabilities, and technical documentation.
+
+---
+
+## Disclaimer
+
+All attack simulations, investigations, and security exercises in this repository were conducted in sandboxed, virtualized, or otherwise controlled environments for educational and portfolio-development purposes.
+
+Simulated attack activity does not represent confirmed compromise of production systems or live corporate infrastructure. Findings and conclusions are limited to the telemetry, evidence, and observations documented within each individual project.
+
+No unauthorized access to production systems or live corporate assets was performed as part of these exercises.
+
+---
+
+## Author
 
 **Danny Bermudez**  
-*Cybersecurity Analyst & Blue Team Practitioner*  
-Focused on enterprise SOC operations, SIEM monitoring, threat data analytics, network detection, and tactical incident response.
+Cybersecurity Professional | U.S. Navy Veteran
+
+Focused on security operations, threat detection, incident response, detection engineering, threat intelligence, and application security.
+
+This portfolio reflects an ongoing commitment to developing practical cybersecurity skills through hands-on experimentation, structured investigation, technical research, and continuous learning.
 
 ---
 
-## 🔗 Contributions
-Contributions, feedback, and improvements are welcome via GitHub Issues or Pull Requests!
+## Contributions & Feedback
+
+Feedback, technical suggestions, and constructive recommendations are welcome.
+
+If you identify an opportunity to improve a detection approach, investigative methodology, technical explanation, or defensive recommendation, feel free to open a GitHub Issue or submit a Pull Request.
